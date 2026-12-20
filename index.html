@@ -457,16 +457,15 @@ let cart=[];
 let selectedPayment='transfer';
 
 /* Отзывы — одни и те же на любом товаре.
-   Папка: reviews/ (рядом с html-файлом)
-   Файлы: reviews/img.0001.jpg ... reviews/img.0013.jpg
-   (размер исходника 1280×1000)
+   Файлы рядом с html: img.0001.jpg ... img.0013.jpg
+   (размер 1280x1000)
 */
 const REVIEW_FILES = [
-  'reviews/img.0001.jpg','reviews/img.0002.jpg','reviews/img.0003.jpg',
-  'reviews/img.0004.jpg','reviews/img.0005.jpg','reviews/img.0006.jpg',
-  'reviews/img.0007.jpg','reviews/img.0008.jpg','reviews/img.0009.jpg',
-  'reviews/img.0010.jpg','reviews/img.0011.jpg','reviews/img.0012.jpg',
-  'reviews/img.0013.jpg'
+  'img.0001.jpg','img.0002.jpg','img.0003.jpg',
+  'img.0004.jpg','img.0005.jpg','img.0006.jpg',
+  'img.0007.jpg','img.0008.jpg','img.0009.jpg',
+  'img.0010.jpg','img.0011.jpg','img.0012.jpg',
+  'img.0013.jpg'
 ];
 
 function renderReviews(){
@@ -754,7 +753,7 @@ function submitOrder(){
  }
 
  const payText=selectedPayment==='transfer'?'Банковский перевод':'Crypto';
- let lines=[];
+ const lines=[];
  lines.push('НОВЫЙ ЗАКАЗ');
  lines.push('');
  lines.push('ФИО: '+name);
@@ -769,7 +768,18 @@ function submitOrder(){
  cart.forEach(i=>{ lines.push('- '+i.name+' ('+i.volume+') — '+i.qty+' шт. = '+formatRub(i.price*i.qty)); });
  lines.push('');
  lines.push('ИТОГО: '+formatRub(total));
- window.open('https://t.me/RO1Dcell?text='+encodeURIComponent(lines.join('\n')),'_blank');
+ const orderText = lines.join('\n');
+ const tgUrl = 'https://t.me/RO1Dcell?text=' + encodeURIComponent(orderText);
+ if(navigator.clipboard && navigator.clipboard.writeText){
+   navigator.clipboard.writeText(orderText).catch(function(){});
+ }
+ const a = document.createElement('a');
+ a.href = tgUrl;
+ a.target = '_blank';
+ a.rel = 'noopener';
+ document.body.appendChild(a);
+ a.click();
+ a.remove();
 }
 </script>
 </body>
