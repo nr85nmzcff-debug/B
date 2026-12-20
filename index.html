@@ -95,13 +95,6 @@ header{
 .back-btn:hover{background:var(--accent);color:#0a0a0a}
 .products-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;margin-bottom:50px}
 
-
-
-
-
-
-
-
 /* MODAL */
 .modal{display:none;position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.92);padding:20px;overflow-y:auto;align-items:center;justify-content:center}
 .modal.active{display:flex}
@@ -159,12 +152,7 @@ header{
 .checkout-submit:hover{background:#fff}
 .checkout-submit:disabled{opacity:.4;cursor:not-allowed}
 
-
-
-
-
-
-
+.checkout-hint{color:var(--red);font-size:11px;line-height:1.6;margin-top:10px;letter-spacing:.5px}
 
 /* CUBE */
 .cube-section{padding:50px 20px 60px;text-align:center;background:#0a0a0a;border-top:1px solid var(--line)}
@@ -326,6 +314,7 @@ footer{text-align:center;padding:22px;border-top:1px solid var(--line);color:#55
      <div class="form-field"><input type="text" id="inputAddress" placeholder="Адрес доставки / Пункт выдачи"></div>
      <div class="form-field"><input type="tel" id="inputPhone" placeholder="Телефон"></div>
      <button type="button" class="checkout-submit" id="checkoutSubmitBtn" onclick="submitOrder()">ОФОРМИТЬ ЗАКАЗ</button>
+     <div class="checkout-hint">Если при нажатии «Оформить заказ» нет текста — вставьте его из буфера обмена.</div>
    </div>
   </div>
  </div>
@@ -368,12 +357,28 @@ footer{text-align:center;padding:22px;border-top:1px solid var(--line);color:#55
   </div>
   <div class="detail-label">Выберите объём / фасовку</div>
   <div class="volume-buttons" id="volumeButtons"></div>
+  <div id="packagingArea" class="hidden" style="margin:14px 0;">
+    <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:13px;color:#ddd;">
+      <input type="checkbox" id="packagingCheck" onchange="updatePrice()" style="width:18px;height:18px;accent-color:#b8b8b8;">
+      Расфасовка (+3500₽)
+    </label>
+  </div>
   <div class="price-display" id="priceDisplay"></div>
   <button type="button" class="buy-btn" onclick="addToCartFromModal()">В КОРЗИНУ</button>
   <div class="reviews-block">
     <div class="reviews-title">Отзывы</div>
     <div class="reviews-grid" id="reviewsGrid"></div>
   </div>
+ </div>
+</div>
+
+<div class="modal" id="orderModal">
+ <div class="modal-content">
+  <button class="close-modal" onclick="closeOrderModal()">×</button>
+  <h2 class="modal-title">ЗАКАЗ ГОТОВ</h2>
+  <div class="detail-label">Текст заказа (скопирован в буфер)</div>
+  <textarea id="orderTextArea" readonly style="width:100%;min-height:260px;background:#1a1a1a;border:1px solid #333;color:#ddd;padding:12px;font:13px/1.6 Manrope;resize:vertical;"></textarea>
+  <button type="button" class="buy-btn" onclick="openTelegramWithText()">ОТКРЫТЬ TELEGRAM</button>
  </div>
 </div>
 
@@ -385,7 +390,7 @@ footer{text-align:center;padding:22px;border-top:1px solid var(--line);color:#55
 <script>
 const productsData = [
 {name:"LAB REAGENT", products:[
- {name:"Erdafitinib", image:"", certificate:"", description:"Селективный ингибитор FGFR. Для исследовательских целей.", volumes:[{volume:"500mg", price:"9499"},{volume:"1g", price:"15000"}]},
+ {name:"Erdafitinib", image:"", certificate:"", description:"Селективный ингибитор FGFR. Для исследовательских целей.", packaging:true, volumes:[{volume:"500mg", price:"9499"},{volume:"1g", price:"15000"}]},
  {name:"Infigratinib", image:"", certificate:"", description:"Ингибитор FGFR1-3. Для исследовательских целей.", volumes:[{volume:"1g", price:"23500"}]},
  {name:"KY19382", image:"", certificate:"", description:"Активатор Wnt/β-catenin.", volumes:[{volume:"1g", price:"28500"}]},
  {name:"TYRA-300", image:"", certificate:"", description:"Селективный ингибитор FGFR3.", volumes:[{volume:"1g", price:"2000"}]},
@@ -456,10 +461,6 @@ let currentProduct=null, currentForm=0, currentVolume=0;
 let cart=[];
 let selectedPayment='transfer';
 
-/* Отзывы — одни и те же на любом товаре.
-   Файлы рядом с html: img.0001.jpg ... img.0013.jpg
-   (размер 1280x1000)
-*/
 const REVIEW_FILES = [
   'img.0001.JPG','img.0002.JPG','img.0003.JPG',
   'img.0004.jpg','img.0005.JPG','img.0006.JPG',
@@ -509,8 +510,6 @@ function initSnow(){
   }
 }
 initSnow();
-
-
 
 function parsePrice(v){
  if(typeof v==='number') return v;
@@ -621,6 +620,16 @@ function openProduct(product,index){
   renderFormButtons();
  } else formArea.classList.add('hidden');
 
+ const packArea=document.getElementById('packagingArea');
+ const packCheck=document.getElementById('packagingCheck');
+ if(product.packaging){
+  packArea.classList.remove('hidden');
+  packCheck.checked=false;
+ } else {
+  packArea.classList.add('hidden');
+  packCheck.checked=false;
+ }
+
  renderVolumes();
  renderReviews();
  document.getElementById('productModal').classList.add('active');
@@ -647,20 +656,25 @@ function renderVolumes(){
 }
 function updatePrice(){
  const item=getVolumes()[currentVolume];
- const price=item?parsePrice(item.price):0;
+ let price=item?parsePrice(item.price):0;
+ if(currentProduct.packaging && document.getElementById('packagingCheck').checked){
+   price+=3500;
+ }
  document.getElementById('priceDisplay').textContent='Цена: '+formatRub(price);
 }
 
 function addToCartFromModal(){
  const vols=getVolumes();
  const item=vols[currentVolume];
- const price=parsePrice(item.price);
+ const packOn = currentProduct.packaging && document.getElementById('packagingCheck').checked;
+ let price=parsePrice(item.price) + (packOn?3500:0);
  let formName='';
  if(currentProduct.forms) formName=currentProduct.forms[currentForm].name+' / ';
- const key=currentProduct.name+'|'+formName+item.volume+'|'+price;
+ const volLabel = formName+item.volume + (packOn?' + расфасовка':'');
+ const key=currentProduct.name+'|'+volLabel+'|'+price;
  const existing=cart.find(c=>c.key===key);
  if(existing) existing.qty++;
- else cart.push({key,name:currentProduct.name,volume:formName+item.volume,price,qty:1});
+ else cart.push({key,name:currentProduct.name,volume:volLabel,price,qty:1,packaging:packOn});
  updateCartUI();
  closeModal();
  openCart();
@@ -674,7 +688,7 @@ document.getElementById('productModal').addEventListener('click',e=>{ if(e.targe
 
 function zoomImage(src){ if(!src) return; document.getElementById('zoomedImage').src=src; document.getElementById('imageView').classList.add('active'); }
 function closeZoom(){ document.getElementById('imageView').classList.remove('active'); }
-document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ closeZoom(); closeModal(); }});
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ closeZoom(); closeModal(); closeOrderModal(); }});
 
 function updateCartUI(){
  const totalItems=cart.reduce((s,i)=>s+i.qty,0);
@@ -693,7 +707,7 @@ function updateCartUI(){
   div.innerHTML=`
    <div class="cart-item-info">
     <div class="cart-item-name">${item.name}</div>
-    <div class="cart-item-meta">${item.volume}</div>
+    <div class="cart-item-meta">${item.volume}${item.packaging?' · расфасовка +3500₽':''}</div>
    </div>
    <div class="cart-qty">
     <button type="button" onclick="changeQty(${idx},-1)">−</button>
@@ -765,21 +779,34 @@ function submitOrder(){
  lines.push('Оплата: '+payText);
  lines.push('');
  lines.push('ТОВАРЫ:');
- cart.forEach(i=>{ lines.push('- '+i.name+' ('+i.volume+') — '+i.qty+' шт. = '+formatRub(i.price*i.qty)); });
+ cart.forEach(i=>{
+   lines.push('- '+i.name+' ('+i.volume+') — '+i.qty+' шт. = '+formatRub(i.price*i.qty));
+   if(i.packaging) lines.push('   Расфасовка: +3500₽');
+ });
  lines.push('');
  lines.push('ИТОГО: '+formatRub(total));
  const orderText = lines.join('\n');
- const tgUrl = 'https://t.me/RO1Dcell?text=' + encodeURIComponent(orderText);
+
+ showOrderModal(orderText);
+
  if(navigator.clipboard && navigator.clipboard.writeText){
    navigator.clipboard.writeText(orderText).catch(function(){});
  }
- const a = document.createElement('a');
- a.href = tgUrl;
- a.target = '_blank';
- a.rel = 'noopener';
- document.body.appendChild(a);
- a.click();
- a.remove();
+}
+
+function showOrderModal(text){
+ document.getElementById('orderTextArea').value=text;
+ document.getElementById('orderModal').classList.add('active');
+ document.body.style.overflow='hidden';
+}
+function closeOrderModal(){
+ document.getElementById('orderModal').classList.remove('active');
+ document.body.style.overflow='';
+}
+function openTelegramWithText(){
+ const text=document.getElementById('orderTextArea').value;
+ const url='https://t.me/RO1Dcell?text='+encodeURIComponent(text);
+ window.open(url,'_blank','noopener');
 }
 </script>
 </body>
