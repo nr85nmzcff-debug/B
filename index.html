@@ -8,141 +8,244 @@
 
 <style>
 :root{
- --bg:#08090a;
- --panel:#121518;
- --panel2:#1b2024;
- --silver:#c8cdd2;
- --muted:#92999f;
- --white:#f4f5f6;
- --line:rgba(255,255,255,.1);
+ --bg:#0a0a0a;
+ --panel:#111111;
+ --panel2:#161616;
+ --accent:#b8b8b8;
+ --muted:#7a7a7a;
+ --white:#ececec;
+ --line:rgba(255,255,255,.08);
+ --red:#9a3a3a;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--white);font-family:Manrope,sans-serif}
 button{font:inherit;cursor:pointer}
 .hidden{display:none!important}
 
-/* START */
+/* INTRO */
 .intro{
  position:fixed;inset:0;z-index:1000;
  display:flex;align-items:center;justify-content:center;
  text-align:center;padding:25px;
- background:radial-gradient(ellipse at center,#252b30,#101315 48%,#050606)
+ background:radial-gradient(ellipse at center,#1a1a1a,#0a0a0a 55%,#050505);
 }
 .intro-content{max-width:620px}
 .intro-logo{font:600 clamp(50px,11vw,95px) Oswald;letter-spacing:5px;margin:0}
-.intro-logo span{color:var(--silver)}
-.intro-subtitle{font-size:12px;letter-spacing:4px;color:#aeb5bb;margin-top:12px}
-.intro-description{font-size:13px;line-height:2;color:#aab0b5;margin:35px auto;max-width:480px}
-.primary-btn{padding:16px 55px;border:1px solid var(--silver);background:var(--silver);color:#08090a;font-weight:800;letter-spacing:3px}
-.primary-btn:hover{background:transparent;color:white}
+.intro-logo span{color:var(--accent)}
+.intro-subtitle{font-size:12px;letter-spacing:4px;color:#999;margin-top:12px}
+.intro-description{font-size:13px;line-height:2;color:#888;margin:35px auto;max-width:480px}
+.primary-btn{padding:16px 55px;border:1px solid var(--accent);background:var(--accent);color:#0a0a0a;font-weight:800;letter-spacing:3px;transition:.25s}
+.primary-btn:hover{background:transparent;color:#fff}
 
 /* HEADER */
 #store{min-height:100vh}
 header{
  height:76px;padding:0 7%;display:flex;align-items:center;
  justify-content:space-between;border-bottom:1px solid var(--line);
- position:sticky;top:0;z-index:20;background:rgba(8,9,10,.96);
+ position:sticky;top:0;z-index:20;background:rgba(10,10,10,.97);
  backdrop-filter:blur(12px)
 }
 .brand{font:500 27px Oswald;letter-spacing:2px}
-.brand span{color:var(--silver)}
-.header-contact{color:var(--silver);text-decoration:none;border:1px solid var(--line);padding:10px 16px;font-size:10px;letter-spacing:1px}
+.brand span{color:var(--accent)}
+.header-right{display:flex;align-items:center;gap:12px}
+.header-contact{color:var(--accent);text-decoration:none;border:1px solid var(--line);padding:10px 16px;font-size:10px;letter-spacing:1px;transition:.25s}
+.header-contact:hover{background:var(--accent);color:#0a0a0a}
+.cart-btn{position:relative;border:1px solid var(--accent);color:var(--accent);background:transparent;padding:10px 16px;font-size:10px;letter-spacing:1px;text-transform:uppercase;font-weight:700;transition:.25s}
+.cart-btn:hover{background:var(--accent);color:#0a0a0a}
+.cart-count{position:absolute;top:-8px;right:-8px;background:var(--red);color:#fff;border-radius:50%;min-width:18px;height:18px;font-size:10px;display:flex;align-items:center;justify-content:center;padding:0 4px;font-weight:800}
 
 /* HERO */
-.hero{text-align:center;padding:85px 20px 65px;background:linear-gradient(180deg,#151a1e,#08090a)}
+.hero{text-align:center;padding:75px 20px 55px;background:linear-gradient(180deg,#121212,#0a0a0a)}
 .hero-label{font-size:10px;letter-spacing:5px;color:var(--muted)}
 .hero h1{font:500 clamp(40px,7vw,68px) Oswald;letter-spacing:3px;margin:16px 0}
-.hero p{max-width:570px;margin:auto;color:#a5abb0;font-size:13px;line-height:2}
+.hero p{max-width:570px;margin:auto;color:#888;font-size:13px;line-height:2}
 
 /* CATEGORIES */
 .container{width:min(1120px,90%);margin:auto}
-.section-heading{margin:55px 0 28px}
+.section-heading{margin:50px 0 24px}
 .section-heading small{color:var(--muted);letter-spacing:3px;font-size:10px}
 .section-heading h2{font:500 34px Oswald;margin:8px 0;letter-spacing:1px}
 .section-heading p{font-size:12px;color:var(--muted)}
-.category-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-bottom:75px}
+.category-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-bottom:60px}
 .category-card{
- min-height:155px;padding:24px;text-align:left;color:white;
- background:linear-gradient(145deg,#1c2226,#101315);
- border:1px solid var(--line);position:relative;transition:.25s
+ min-height:150px;padding:24px;text-align:left;color:white;
+ background:linear-gradient(145deg,#151515,#0c0c0c);
+ border:1px solid var(--line);position:relative;transition:.25s;width:100%
 }
-.category-card:hover{border-color:#b5bdc4;transform:translateY(-4px)}
-.category-number{font:13px Oswald;color:#858d94;letter-spacing:3px}
+.category-card:hover{border-color:#666;transform:translateY(-4px)}
+.category-number{font:13px Oswald;color:#666;letter-spacing:3px}
 .category-name{display:block;font:25px Oswald;margin-top:17px}
-.category-count{display:block;font-size:10px;color:#858d94;margin-top:7px}
-.category-arrow{position:absolute;right:22px;bottom:20px;color:var(--silver);font-size:22px}
+.category-count{display:block;font-size:10px;color:#666;margin-top:7px}
+.category-arrow{position:absolute;right:22px;bottom:20px;color:var(--accent);font-size:22px}
+
+.product-card{padding:16px;background:var(--panel);border:1px solid var(--line);transition:.2s;cursor:pointer;display:flex;flex-direction:column;min-height:200px}
+.product-card:hover{border-color:#555;transform:translateY(-3px)}
+.product-name{display:block;padding:4px 0 8px;font:20px Oswald;line-height:1.25}
+.product-desc-short{font-size:12px;color:#999;margin-bottom:12px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;flex:1}
+.product-meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.product-tag{font-size:10px;letter-spacing:1px;padding:5px 9px;border:1px solid #333;color:#aaa;text-transform:uppercase}
+.product-footer{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:auto;padding-top:10px;border-top:1px solid var(--line)}
+.product-price{font:18px Oswald;color:var(--accent)}
+.product-volumes{font-size:11px;color:var(--muted);text-align:right;line-height:1.4}
+.product-open-hint{font-size:10px;letter-spacing:1px;color:#666;margin-top:10px;text-transform:uppercase}
+
 
 /* PRODUCTS */
-.back-btn{padding:11px 17px;background:transparent;border:1px solid var(--line);color:var(--silver);font-size:11px;letter-spacing:1px;margin-bottom:25px}
-.products-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
-.product-card{padding:12px;background:var(--panel);border:1px solid var(--line);transition:.2s}
-.product-card:hover{border-color:#818b93;transform:translateY(-3px)}
-.product-open{display:block;width:100%;padding:0;border:0;background:none;color:white;text-align:left}
-.product-image{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#22282d}
-.product-name{display:block;padding:14px 3px 5px;font:19px Oswald;min-height:45px}
-.product-contact{display:block;text-align:center;text-decoration:none;border:1px solid #505960;color:#d5d9dc;padding:11px 4px;margin-top:8px;font-size:10px;letter-spacing:1px}
-.product-contact:hover{background:var(--silver);color:#08090a}
+.back-btn{padding:11px 17px;background:transparent;border:1px solid var(--line);color:var(--accent);font-size:11px;letter-spacing:1px;margin-bottom:25px;transition:.25s}
+.back-btn:hover{background:var(--accent);color:#0a0a0a}
+.products-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;margin-bottom:50px}
 
-/* PRODUCT MODAL */
-.modal{display:none;position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.9);padding:20px;overflow-y:auto;align-items:center;justify-content:center}
+
+
+
+
+
+
+
+/* MODAL */
+.modal{display:none;position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.92);padding:20px;overflow-y:auto;align-items:center;justify-content:center}
 .modal.active{display:flex}
-.modal-content{width:min(760px,100%);background:#111619;border:1px solid #424a50;padding:27px;position:relative;margin:auto}
-.close-modal{position:absolute;right:17px;top:10px;background:none;border:0;color:white;font-size:30px}
-.modal-title{font:32px Oswald;margin:0 35px 20px 0}
-.modal-gallery{display:flex;gap:14px;margin:20px 0}
+.modal-content{width:min(720px,100%);background:#111;border:1px solid #2a2a2a;padding:27px;position:relative;margin:auto}
+.close-modal{position:absolute;right:17px;top:10px;background:none;border:0;color:#fff;font-size:30px}
+.modal-title{font:32px Oswald;margin:0 35px 18px 0}
+.modal-gallery{display:flex;gap:14px;margin:16px 0;flex-wrap:wrap}
 .gallery-item{width:115px}
-.gallery-item img{width:115px;height:115px;object-fit:cover;background:#252b30;border:1px solid var(--line);cursor:zoom-in}
-.gallery-item span{display:block;font-size:10px;color:var(--muted);margin-top:7px}
-.detail-label{font-size:10px;color:#9ba3aa;letter-spacing:2px;margin:22px 0 10px;text-transform:uppercase}
-.modal-description{font-size:13px;line-height:1.9;color:#b5bbc0;white-space:pre-wrap}
+.gallery-item img{width:115px;height:115px;object-fit:cover;background:#1a1a1a;border:1px solid var(--line);cursor:zoom-in;display:none}
+.gallery-item img.has-img{display:block}
+.gallery-item span{display:block;font-size:10px;color:var(--muted);margin-top:6px}
+.detail-label{font-size:10px;color:#777;letter-spacing:2px;margin:18px 0 8px;text-transform:uppercase}
+.modal-description{font-size:13px;line-height:1.9;color:#aaa;white-space:pre-wrap}
 .form-buttons,.volume-buttons{display:flex;flex-wrap:wrap;gap:9px}
-.choice-btn{padding:11px 16px;background:#1c2226;border:1px solid #485159;color:#e0e3e5;font-size:12px}
-.choice-btn.active,.choice-btn:hover{background:var(--silver);color:#08090a;border-color:var(--silver)}
+.choice-btn{padding:11px 16px;background:#1a1a1a;border:1px solid #333;color:#ddd;font-size:12px;transition:.2s}
+.choice-btn.active,.choice-btn:hover{background:var(--accent);color:#0a0a0a;border-color:var(--accent)}
 .price-display{font:27px Oswald;margin:18px 0}
-.modal-contact{display:block;text-align:center;text-decoration:none;background:var(--silver);color:#08090a;padding:15px;margin-top:22px;font-size:11px;font-weight:800;letter-spacing:2px}
+.buy-btn{display:block;width:100%;text-align:center;background:var(--accent);color:#0a0a0a;border:none;padding:15px;margin-top:18px;font-size:12px;font-weight:800;letter-spacing:2px;cursor:pointer;transition:.25s}
+.buy-btn:hover{background:#fff}
 
 /* IMAGE ZOOM */
 .image-view{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.96);display:none;align-items:center;justify-content:center;padding:20px}
 .image-view.active{display:flex}
 .image-view img{max-width:90vw;max-height:85vh;object-fit:contain}
-.image-view button{position:absolute;right:25px;top:15px;background:none;border:0;color:white;font-size:35px}
+.image-view button{position:absolute;right:25px;top:15px;background:none;border:0;color:#fff;font-size:35px}
+
+/* CART */
+.cart-page{padding:50px 20px 70px;min-height:70vh}
+.cart-wrap{width:min(900px,100%);margin:auto}
+.cart-title{font:600 clamp(32px,5vw,48px) Oswald;margin:0 0 8px}
+.cart-sub{color:var(--muted);font-size:13px;margin-bottom:28px}
+.cart-empty{text-align:center;color:var(--muted);font-size:14px;padding:50px 20px;border:1px dashed var(--line);margin-top:16px}
+.cart-list{display:flex;flex-direction:column;gap:12px}
+.cart-item{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 18px;background:var(--panel);border:1px solid var(--line)}
+.cart-item-info{flex:1;min-width:0}
+.cart-item-name{font:15px Oswald;text-transform:uppercase}
+.cart-item-meta{color:var(--muted);font-size:11px;margin-top:4px}
+.cart-qty{display:flex;align-items:center;gap:8px;border:1px solid #333;padding:4px 8px}
+.cart-qty button{background:transparent;border:0;color:var(--accent);font-size:16px;font-weight:800;width:22px;height:22px}
+.cart-qty span{font-size:13px;min-width:18px;text-align:center}
+.cart-item-price{font:15px Oswald;color:var(--accent);white-space:nowrap}
+.cart-remove{background:transparent;border:1px solid #333;color:var(--muted);width:30px;height:30px;cursor:pointer;font-size:15px}
+.cart-remove:hover{background:var(--red);color:#fff;border-color:var(--red)}
+.cart-total-box{margin-top:26px;padding:20px 22px;background:var(--panel);border:1px solid #333;display:flex;align-items:center;justify-content:space-between}
+.cart-total-label{font-size:11px;letter-spacing:3px;color:var(--muted);text-transform:uppercase;font-weight:800}
+.cart-total-value{font:600 26px Oswald}
+.form-error{color:var(--red);font-size:12px;margin-top:8px;display:none}
+.payment-switch{display:flex;gap:12px;margin:16px 0}
+.pay-btn{flex:1;padding:14px 18px;background:var(--panel);border:1px solid var(--line);color:var(--white);font-size:12px;letter-spacing:1px;text-transform:uppercase;font-weight:700;transition:.25s;cursor:pointer}
+.pay-btn.active{background:var(--accent);color:#0a0a0a;border-color:var(--accent)}
+.checkout-form{margin-top:20px;display:flex;flex-direction:column;gap:12px}
+.form-field input{background:var(--panel);border:1px solid var(--line);color:var(--white);padding:12px 14px;font:inherit;font-size:13px;outline:none;width:100%}
+.form-field input:focus{border-color:#555}
+.checkout-submit{margin-top:12px;padding:16px;background:var(--accent);color:#0a0a0a;border:none;font-size:12px;letter-spacing:3px;text-transform:uppercase;font-weight:800;cursor:pointer;transition:.25s}
+.checkout-submit:hover{background:#fff}
+.checkout-submit:disabled{opacity:.4;cursor:not-allowed}
+
+
+
+
+
+
+
 
 /* CUBE */
-.cube-section{padding:60px 20px 80px;text-align:center;background:linear-gradient(180deg,#08090a,#151a1e);border-top:1px solid var(--line)}
-.cube-scene{width:120px;height:120px;margin:45px auto 55px;perspective:500px}
+.cube-section{padding:50px 20px 60px;text-align:center;background:#0a0a0a;border-top:1px solid var(--line)}
+.cube-scene{width:110px;height:110px;margin:35px auto 40px;perspective:480px}
 .cube{width:100%;height:100%;position:relative;transform-style:preserve-3d;animation:rotateCube 12s linear infinite}
-.cube-face{position:absolute;width:120px;height:120px;border:2px solid #c8cdd2;background:rgba(180,190,200,.07);box-shadow:inset 0 0 30px rgba(200,210,220,.1)}
-.front{transform:translateZ(60px)}
-.back{transform:rotateY(180deg) translateZ(60px)}
-.right{transform:rotateY(90deg) translateZ(60px)}
-.left{transform:rotateY(-90deg) translateZ(60px)}
-.top{transform:rotateX(90deg) translateZ(60px)}
-.bottom{transform:rotateX(-90deg) translateZ(60px)}
+.cube-face{position:absolute;width:110px;height:110px;border:2px solid #444;background:rgba(255,255,255,.03)}
+.front{transform:translateZ(55px)}
+.back{transform:rotateY(180deg) translateZ(55px)}
+.right{transform:rotateY(90deg) translateZ(55px)}
+.left{transform:rotateY(-90deg) translateZ(55px)}
+.top{transform:rotateX(90deg) translateZ(55px)}
+.bottom{transform:rotateX(-90deg) translateZ(55px)}
 @keyframes rotateCube{from{transform:rotateX(0) rotateY(0) rotateZ(0)}to{transform:rotateX(360deg) rotateY(360deg) rotateZ(360deg)}}
-.telegram-channel{display:inline-block;padding:15px 28px;color:#e1e5e8;border:1px solid #aab2b9;text-decoration:none;font-size:11px;font-weight:700;letter-spacing:2px}
-.telegram-channel:hover{background:var(--silver);color:#08090a}
+.telegram-channel{display:inline-block;padding:14px 26px;color:#ccc;border:1px solid #444;text-decoration:none;font-size:11px;font-weight:700;letter-spacing:2px;transition:.25s}
+.telegram-channel:hover{background:var(--accent);color:#0a0a0a}
 
-/* ABOUT */
-.about{padding:60px 20px;text-align:center;border-top:1px solid var(--line)}
-.about h2{font:30px Oswald}
-.about p{max-width:600px;margin:auto;color:#9ca3a9;font-size:12px;line-height:2}
-footer{text-align:center;padding:25px;border-top:1px solid var(--line);color:#697178;font-size:10px;letter-spacing:1px}
+.about{padding:50px 20px;text-align:center;border-top:1px solid var(--line)}
+.about h2{font:28px Oswald;margin-bottom:12px}
+.about p{max-width:580px;margin:auto;color:#777;font-size:12px;line-height:2}
+footer{text-align:center;padding:22px;border-top:1px solid var(--line);color:#555;font-size:10px;letter-spacing:1px}
 
 @media(max-width:700px){
- header{padding:0 5%}
+ header{padding:0 4%;height:auto;min-height:70px;flex-wrap:wrap;gap:8px;padding-top:10px;padding-bottom:10px}
  .category-grid{grid-template-columns:repeat(2,1fr);gap:10px}
- .category-card{min-height:135px;padding:17px}
- .category-name{font-size:21px}
+ .category-card{min-height:130px;padding:16px}
+ .category-name{font-size:20px}
  .products-grid{grid-template-columns:repeat(2,1fr);gap:10px}
  .product-card{padding:8px}
  .product-name{font-size:16px}
- .hero{padding:65px 20px 50px}
- .modal-content{padding:20px}
+ .hero{padding:50px 16px 40px}
+ .modal-content{padding:18px}
+ .cart-item{flex-wrap:wrap}
 }
+
+/* SNOW — белые снежинки (SVG, 6 лучей) */
+.snow-layer{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
+.snowflake{
+  position:absolute;top:-24px;
+  width:14px;height:14px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg stroke='%23ffffff' stroke-width='1.6' stroke-linecap='round' fill='none'%3E%3Cline x1='12' y1='2' x2='12' y2='22'/%3E%3Cline x1='2' y1='12' x2='22' y2='12'/%3E%3Cline x1='4.9' y1='4.9' x2='19.1' y2='19.1'/%3E%3Cline x1='19.1' y1='4.9' x2='4.9' y2='19.1'/%3E%3Cline x1='12' y1='5' x2='9.5' y2='8'/%3E%3Cline x1='12' y1='5' x2='14.5' y2='8'/%3E%3Cline x1='12' y1='19' x2='9.5' y2='16'/%3E%3Cline x1='12' y1='19' x2='14.5' y2='16'/%3E%3Cline x1='5' y1='12' x2='8' y2='9.5'/%3E%3Cline x1='5' y1='12' x2='8' y2='14.5'/%3E%3Cline x1='19' y1='12' x2='16' y2='9.5'/%3E%3Cline x1='19' y1='12' x2='16' y2='14.5'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;
+  animation:fall linear infinite;
+  pointer-events:none;
+  filter: drop-shadow(0 0 1px #fff);
+}
+@keyframes fall{
+  0%{transform:translateY(-10px) rotate(0deg);opacity:1}
+  100%{transform:translateY(105vh) rotate(360deg);opacity:.15}
+}
+
+/* SANTA HAT on cart */
+.cart-btn{position:relative}
+.santa-hat{
+  position:absolute;top:-14px;right:-6px;width:22px;height:18px;
+  pointer-events:none;z-index:2;
+}
+.santa-hat::before{
+  content:'';position:absolute;left:2px;bottom:4px;
+  width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;
+  border-bottom:14px solid #c44;transform:rotate(-18deg);
+}
+.santa-hat::after{
+  content:'';position:absolute;right:0;top:0;width:7px;height:7px;
+  background:#eee;border-radius:50%;box-shadow:0 0 0 1px #ccc;
+}
+
+/* REVIEWS */
+.reviews-block{margin-top:28px;border-top:1px solid var(--line);padding-top:18px}
+.reviews-title{font:12px Oswald;letter-spacing:2px;color:var(--muted);margin-bottom:14px;text-transform:uppercase}
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.review-slot{
+  aspect-ratio:1280/1000;background:#1a1a1a;border:1px solid var(--line);
+  overflow:hidden;display:flex;align-items:center;justify-content:center;
+}
+.review-slot img{width:100%;height:100%;object-fit:cover;display:block}
+.review-slot.empty{color:#444;font-size:10px;letter-spacing:1px}
+@media(max-width:700px){.reviews-grid{grid-template-columns:repeat(2,1fr)}}
+
 </style>
 </head>
-
 <body>
+<div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
 
 <div class="intro" id="intro">
  <div class="intro-content">
@@ -161,10 +264,17 @@ footer{text-align:center;padding:25px;border-top:1px solid var(--line);color:#69
 <div id="store" class="hidden">
 <header>
  <div class="brand">Roidcel<span>Shop</span></div>
- <a class="header-contact" href="https://t.me/erda10" target="_blank">СВЯЗАТЬСЯ С МЕНЕДЖЕРОМ</a>
+ <div class="header-right">
+  <button type="button" class="cart-btn" onclick="openCart()">
+    <span class="santa-hat" aria-hidden="true"></span>
+    <span>КОРЗИНА</span>
+    <span class="cart-count" id="cartCountHeader">0</span>
+  </button>
+  <a class="header-contact" href="https://t.me/RO1Dcell" target="_blank">СВЯЗАТЬСЯ С МЕНЕДЖЕРОМ</a>
+ </div>
 </header>
 
-<section class="hero">
+<section class="hero" id="heroSection">
  <div class="hero-label">OFFICIAL CATALOG</div>
  <h1>ROIDCELSHOP</h1>
  <p>Изучите наш каталог и выберите интересующую категорию. В карточках товаров представлены фотографии и подробная информация. Если у вас возникнут вопросы, вы можете связаться с менеджером.</p>
@@ -191,7 +301,37 @@ footer{text-align:center;padding:25px;border-top:1px solid var(--line);color:#69
  </section>
 </main>
 
-<section class="cube-section">
+<section id="cartSection" class="cart-page hidden">
+ <div class="cart-wrap">
+  <button class="back-btn" onclick="backFromCart()">← НАЗАД</button>
+  <h1 class="cart-title">КОРЗИНА.</h1>
+  <p class="cart-sub">Проверьте товары и заполните данные доставки.</p>
+  <div id="cartEmpty" class="cart-empty">Корзина пуста.</div>
+  <div id="cartContent" class="hidden">
+   <div class="cart-list" id="cartList"></div>
+   <div class="cart-total-box">
+     <span class="cart-total-label">ИТОГО</span>
+     <span class="cart-total-value" id="cartTotalValue">0</span>
+   </div>
+   <div class="form-error" id="minOrderError">Минимальная сумма заказа 2000₽</div>
+   <div class="payment-switch">
+     <button type="button" class="pay-btn active" id="payTransfer" onclick="setPayment('transfer')">ПЕРЕВОД</button>
+     <button type="button" class="pay-btn" id="payCrypto" onclick="setPayment('crypto')">CRYPTO</button>
+   </div>
+   <div class="checkout-form">
+     <div class="form-field"><input type="text" id="inputName" placeholder="ФИО"></div>
+     <div class="form-field"><input type="text" id="inputCity" placeholder="Город"></div>
+     <div class="form-field"><input type="text" id="inputCountry" placeholder="Страна"></div>
+     <div class="form-field"><input type="text" id="inputIndex" placeholder="Индекс"></div>
+     <div class="form-field"><input type="text" id="inputAddress" placeholder="Адрес доставки / Пункт выдачи"></div>
+     <div class="form-field"><input type="tel" id="inputPhone" placeholder="Телефон"></div>
+     <button type="button" class="checkout-submit" id="checkoutSubmitBtn" onclick="submitOrder()">ОФОРМИТЬ ЗАКАЗ</button>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="cube-section" id="cubeSection">
  <div class="section-heading">
   <small>ROIDCELSHOP</small>
   <h2>НАШЕ ПРОСТРАНСТВО</h2>
@@ -209,9 +349,9 @@ footer{text-align:center;padding:25px;border-top:1px solid var(--line);color:#69
  <a class="telegram-channel" href="https://t.me/roidcelshop" target="_blank">TELEGRAM CHANNEL ↗</a>
 </section>
 
-<section class="about">
+<section class="about" id="aboutSection">
  <h2>ABOUT</h2>
- <p>ВПИШИ СЮДА ТЕКСТ О СВОЁМ МАГАЗИНЕ</p>
+ <p>Каталог исследовательских соединений и препаратов. Качество, конфиденциальность и удобная логистика.</p>
 </section>
 <footer>© 2026 ROIDCELSHOP. ALL RIGHTS RESERVED.</footer>
 </div>
@@ -220,16 +360,6 @@ footer{text-align:center;padding:25px;border-top:1px solid var(--line);color:#69
  <div class="modal-content">
   <button class="close-modal" onclick="closeModal()">×</button>
   <h2 class="modal-title" id="modalTitle"></h2>
-  <div class="modal-gallery">
-   <div class="gallery-item">
-    <img id="modalProductImage" alt="Фото товара" onclick="zoomImage(this.src)">
-    <span>ФОТО ТОВАРА</span>
-   </div>
-   <div class="gallery-item">
-    <img id="modalCertificateImage" alt="Сертификат" onclick="zoomImage(this.src)">
-    <span>СЕРТИФИКАТ</span>
-   </div>
-  </div>
   <div class="detail-label">Описание</div>
   <div class="modal-description" id="modalDescription"></div>
   <div id="formArea" class="hidden">
@@ -239,7 +369,11 @@ footer{text-align:center;padding:25px;border-top:1px solid var(--line);color:#69
   <div class="detail-label">Выберите объём / фасовку</div>
   <div class="volume-buttons" id="volumeButtons"></div>
   <div class="price-display" id="priceDisplay"></div>
-  <a class="modal-contact" href="https://t.me/erda10" target="_blank">CONTACT THE MANAGER ↗</a>
+  <button type="button" class="buy-btn" onclick="addToCartFromModal()">В КОРЗИНУ</button>
+  <div class="reviews-block">
+    <div class="reviews-title">Отзывы</div>
+    <div class="reviews-grid" id="reviewsGrid"></div>
+  </div>
  </div>
 </div>
 
@@ -249,316 +383,394 @@ footer{text-align:center;padding:25px;border-top:1px solid var(--line);color:#69
 </div>
 
 <script>
-
-/* ==================================================
-   ЗАПОЛНЕНИЕ КАТАЛОГА
-================================================== */
-
 const productsData = [
-
-/* КАТЕГОРИЯ 1 — LAB REAGENT */
-{
- name:"LAB REAGENT",
- products:[
-  {name:"Erdafitinib", image:"", certificate:"", description:"Селективный ингибитор FGFR. Для исследовательских целей.", volumes:[{volume:"500mg", price:"9 499₽"},{volume:"1g", price:"15.000₽"}]},
-  {name:"Infigratinib", image:"", certificate:"", description:"Ингибитор FGFR1-3. Для исследовательских целей.", volumes:[{volume:"1g", price:"23.500₽"}]},
-  {name:"KY19382", image:"", certificate:"", description:"Активатор Wnt/β-catenin.", volumes:[{volume:"1g", price:"28.500₽"}]},
-  {name:"TYRA-300", image:"", certificate:"", description:"Селективный ингибитор FGFR3.", volumes:[{volume:"1g", price:"2000$"}]},
-  {name:"WAY-316606", image:"", certificate:"", description:"Антагонист SFRP1, активатор Wnt.", volumes:[{volume:"1g", price:"10 499₽"}]},
-  {name:"Abaloparatide", image:"", certificate:"", description:"Аналог PTHrP, стимулятор остеобластов.", volumes:[{volume:"10mg", price:"13 449₽"},{volume:"100mg", price:"41 000₽"},{volume:"1g", price:"80 000₽"}]}
- ]
-},
-
-/* КАТЕГОРИЯ 2 — DRUG */
-{
- name:"DRUG",
- products:[
-  {name:"Anastrozole", image:"", certificate:"", description:"Ингибитор ароматазы. 1мг.", volumes:[{volume:"30 таблеток", price:"1 490₽"}]},
-  {name:"Letrozole", image:"", certificate:"", description:"Ингибитор ароматазы. 2.5мг.", volumes:[{volume:"30 таблеток", price:"1 990₽"}]},
-  {name:"Exemestane", image:"", certificate:"", description:"Ингибитор ароматазы. 25мг.", volumes:[{volume:"30 таблеток", price:"3 490₽"}]},
-  {name:"Tamoxifen", image:"", certificate:"", description:"Модулятор эстрогеновых рецепторов. 20мг.", volumes:[{volume:"30 таблеток", price:"490₽"}]},
-  {name:"Finasteride 1mg", image:"", certificate:"", description:"Блокатор DHT. 1мг.", volumes:[{volume:"10 таблеток", price:"180₽"}]},
-  {name:"Finasteride 5mg", image:"", certificate:"", description:"Блокатор DHT. 5мг.", volumes:[{volume:"10 таблеток", price:"300₽"}]},
-  {name:"Dutasteride 0.5mg", image:"", certificate:"", description:"Блокатор DHT. 0.5мг.", volumes:[{volume:"10 таблеток", price:"250₽"}]},
-  {name:"Minoxidil 10mg", image:"", certificate:"", description:"Для роста волос. 10мг.", volumes:[{volume:"10 таблеток", price:"549₽"}]},
-  {name:"Isotretinoin 40mg", image:"", certificate:"", description:"Ретиноид для кожи. 40мг.", volumes:[{volume:"10 таблеток", price:"1 200₽"}]},
-  {name:"Isotretinoin 2.5mg", image:"", certificate:"", description:"Ретиноид для кожи. 2.5мг.", volumes:[{volume:"10 таблеток", price:"240₽"}]}
- ]
-},
-
-/* КАТЕГОРИЯ 3 — STEROID */
-{
- name:"STEROID",
- products:[
-  {name:"Masteron (Drostanolone Propionate)", image:"", certificate:"", description:"Инъекционный стероид. 100 мг/мл.", volumes:[{volume:"10ml", price:"4 790₽"}]},
-  {name:"Primobolan (Methenolone Enanthate)", image:"", certificate:"", description:"Инъекционный стероид. 100 мг/мл.", volumes:[{volume:"10ml", price:"879₽"}]},
-  {name:"Testosterone Cypionate", image:"", certificate:"", description:"Инъекционный стероид. 250 мг/мл.", volumes:[{volume:"10ml", price:"3 390₽"}]},
-  {name:"Trenbolone Acetate", image:"", certificate:"", description:"Инъекционный стероид. 100 мг/мл.", volumes:[{volume:"10ml", price:"6 000₽"}]},
-  {name:"Testosterone Enanthate", image:"", certificate:"", description:"Инъекционный стероид. 250 мг/мл.", volumes:[{volume:"10ml", price:"3 500₽"}]},
-  {name:"Testosterone Undecanoate", image:"", certificate:"", description:"Оральный стероид. 40 мг.", volumes:[{volume:"10 таблеток", price:"500₽"}]},
-  {name:"Anadrol (Oxymetholone)", image:"", certificate:"", description:"Оральный стероид. 50 мг.", volumes:[{volume:"10 таблеток", price:"890₽"}]},
-  {name:"Oxymetholone (50mg)", image:"", certificate:"", description:"Оральный стероид. 50мг.", volumes:[{volume:"100 таблеток", price:"5 790₽"}]},
-  {name:"Oxandrolone (10mg)", image:"", certificate:"", description:"Оральный стероид. 10мг.", volumes:[{volume:"10 таблеток", price:"1 000₽"}]},
-  {name:"Stanozolol (10mg)", image:"", certificate:"", description:"Оральный стероид. 10мг.", volumes:[{volume:"10 таблеток", price:"500₽"}]}
- ]
-},
-
-/* КАТЕГОРИЯ 4 — WEIGHT LOSS */
-{
- name:"WEIGHT LOSS",
- products:[
-  {name:"Tirzepatide", image:"", certificate:"", description:"Инъекции для снижения веса. 5мг.", volumes:[{volume:"1 флакон", price:"2 790₽"}]},
-  {name:"Semaglutide", image:"", certificate:"", description:"Инъекции для снижения веса. 3мг.", volumes:[{volume:"10 флаконов", price:"2 790₽"}]},
-  {name:"Semaglutide Oral 7mg", image:"", certificate:"", description:"Для похудения. 7мг.", volumes:[{volume:"10 таблеток", price:"6 000₽"}]},
-  {name:"Semaglutide Oral 14mg", image:"", certificate:"", description:"Для похудения. 14мг.", volumes:[{volume:"10 таблеток", price:"7 000₽"}]},
-  {name:"Orlistat 120mg (Slimtop)", image:"", certificate:"", description:"Блокатор липазы. 120мг.", volumes:[{volume:"10 таблеток", price:"700₽"}]},
-  {name:"Orlistat 60mg (Slimtop)", image:"", certificate:"", description:"Блокатор липазы. 60мг.", volumes:[{volume:"10 таблеток", price:"500₽"}]}
- ]
-},
-
-/* КАТЕГОРИЯ 5 — BONES */
-{
- name:"BONES",
- products:[
-  {name:"Romosozumab-aqqg", image:"", certificate:"", description:"Моноклональное антитело для костей. 105 мг.", volumes:[{volume:"2 шприца", price:"40 000₽"}]},
-  {name:"Teriparatide", image:"", certificate:"", description:"Аналог PTH для костей. 600 мкг.", volumes:[{volume:"1 шприц", price:"9 000₽"}]},
-  {name:"Denosumab", image:"", certificate:"", description:"Ингибитор резорбции костей. 120 мг.", volumes:[{volume:"1 шприц", price:"40 000₽"}]}
- ]
-},
-
-/* КАТЕГОРИЯ 6 — OTHER */
-{
- name:"OTHER",
- products:[
-  {name:"Tretinoin", image:"", certificate:"", description:"Ретиноид для кожи.", forms:[
-   {name:"Крем", volumes:[{volume:"0.025%", price:"219₽"},{volume:"0.05%", price:"249₽"},{volume:"0.1%", price:"299₽"}]},
-   {name:"Гель", volumes:[{volume:"0.025%", price:"449₽"},{volume:"0.05%", price:"499₽"},{volume:"0.1%", price:"649₽"}]}
-  ]},
-  {name:"Tazarotene", image:"", certificate:"", description:"Ретиноид для кожи.", forms:[
-   {name:"Крем", volumes:[{volume:"0.1%", price:"1 300₽"}]},
-   {name:"Гель", volumes:[{volume:"0.05%", price:"1 000₽"}]}
-  ]},
-  {name:"Azelaic Acid", image:"", certificate:"", description:"Гель для кожи. 20%.", volumes:[{volume:"1 тюбик", price:"790₽"}]},
-  {name:"Betaine Valerate & Betamethasone Cream", image:"", certificate:"", description:"Крем для кожи.", volumes:[{volume:"1 тюбик", price:"500₽"}]},
-  {name:"Hydrocortisone 4%", image:"", certificate:"", description:"Крем для кожи. 4%.", volumes:[{volume:"1 тюбик", price:"490₽"}]},
-  {name:"Kligman's Cream (Hydroquinone, Tretinoin, Fluocinolone)", image:"", certificate:"", description:"Крем для кожи. 20г.", volumes:[{volume:"1 тюбик", price:"1 590₽"}]},
-  {name:"Minoxidil Solution 2%", image:"", certificate:"", description:"Раствор для волос. 2%.", volumes:[{volume:"60ml", price:"1 200₽"}]},
-  {name:"Minoxidil Solution 5%", image:"", certificate:"", description:"Раствор для волос. 5%.", volumes:[{volume:"60ml", price:"1 770₽"}]},
-  {name:"Minoxidil Solution 12.5%", image:"", certificate:"", description:"Раствор для волос. 12.5%.", volumes:[{volume:"60ml", price:"2 890₽"}]},
-  {name:"Somatropin (HGH)", image:"", certificate:"", description:"Гормон роста.", volumes:[{volume:"4 МЕ", price:"2 000₽"},{volume:"16 МЕ (ручка)", price:"13 000₽"},{volume:"36 МЕ", price:"25 000₽"}]},
-  {name:"Testosterone Gel 1%", image:"", certificate:"", description:"Гель тестостерона. 1%.", volumes:[{volume:"5g", price:"300₽"},{volume:"80g", price:"4 000₽"}]},
-  {name:"Sevelamer Carbonate", image:"", certificate:"", description:"Фосфат-биндер. 800мг.", volumes:[{volume:"180 таблеток", price:"8 500₽"}]},
-  {name:"Insulin Syringes", image:"", certificate:"", description:"Инсулиновые шприцы.", volumes:[{volume:"100шт", price:"1 000₽"}]}
- ]
-}
-
+{name:"LAB REAGENT", products:[
+ {name:"Erdafitinib", image:"", certificate:"", description:"Селективный ингибитор FGFR. Для исследовательских целей.", volumes:[{volume:"500mg", price:"9499"},{volume:"1g", price:"15000"}]},
+ {name:"Infigratinib", image:"", certificate:"", description:"Ингибитор FGFR1-3. Для исследовательских целей.", volumes:[{volume:"1g", price:"23500"}]},
+ {name:"KY19382", image:"", certificate:"", description:"Активатор Wnt/β-catenin.", volumes:[{volume:"1g", price:"28500"}]},
+ {name:"TYRA-300", image:"", certificate:"", description:"Селективный ингибитор FGFR3.", volumes:[{volume:"1g", price:"2000"}]},
+ {name:"WAY-316606", image:"", certificate:"", description:"Антагонист SFRP1, активатор Wnt.", volumes:[{volume:"1g", price:"10499"}]},
+ {name:"Abaloparatide", image:"", certificate:"", description:"Аналог PTHrP, стимулятор остеобластов.", volumes:[{volume:"10mg", price:"13449"},{volume:"100mg", price:"41000"},{volume:"1g", price:"80000"}]}
+]},
+{name:"DRUG", products:[
+ {name:"Anastrozole", image:"", certificate:"", description:"Ингибитор ароматазы. 1мг.", volumes:[{volume:"30 таблеток", price:"1490"}]},
+ {name:"Letrozole", image:"", certificate:"", description:"Ингибитор ароматазы. 2.5мг.", volumes:[{volume:"30 таблеток", price:"1990"}]},
+ {name:"Exemestane", image:"", certificate:"", description:"Ингибитор ароматазы. 25мг.", volumes:[{volume:"30 таблеток", price:"3490"}]},
+ {name:"Tamoxifen", image:"", certificate:"", description:"Модулятор эстрогеновых рецепторов. 20мг.", volumes:[{volume:"30 таблеток", price:"490"}]},
+ {name:"Finasteride 1mg", image:"", certificate:"", description:"Блокатор DHT. 1мг.", volumes:[{volume:"10 таблеток", price:"180"}]},
+ {name:"Finasteride 5mg", image:"", certificate:"", description:"Блокатор DHT. 5мг.", volumes:[{volume:"10 таблеток", price:"300"}]},
+ {name:"Dutasteride 0.5mg", image:"", certificate:"", description:"Блокатор DHT. 0.5мг.", volumes:[{volume:"10 таблеток", price:"250"}]},
+ {name:"Minoxidil 10mg", image:"", certificate:"", description:"Для роста волос. 10мг.", volumes:[{volume:"10 таблеток", price:"549"}]},
+ {name:"Isotretinoin 40mg", image:"", certificate:"", description:"Ретиноид для кожи. 40мг.", volumes:[{volume:"10 таблеток", price:"1200"}]},
+ {name:"Isotretinoin 2.5mg", image:"", certificate:"", description:"Ретиноид для кожи. 2.5мг.", volumes:[{volume:"10 таблеток", price:"240"}]}
+]},
+{name:"STEROID", products:[
+ {name:"Masteron (Drostanolone Propionate)", image:"", certificate:"", description:"Инъекционный стероид. 100 мг/мл.", volumes:[{volume:"10ml", price:"4790"}]},
+ {name:"Primobolan (Methenolone Enanthate)", image:"", certificate:"", description:"Инъекционный стероид. 100 мг/мл.", volumes:[{volume:"10ml", price:"879"}]},
+ {name:"Testosterone Cypionate", image:"", certificate:"", description:"Инъекционный стероид. 250 мг/мл.", volumes:[{volume:"10ml", price:"3390"}]},
+ {name:"Trenbolone Acetate", image:"", certificate:"", description:"Инъекционный стероид. 100 мг/мл.", volumes:[{volume:"10ml", price:"6000"}]},
+ {name:"Testosterone Enanthate", image:"", certificate:"", description:"Инъекционный стероид. 250 мг/мл.", volumes:[{volume:"10ml", price:"3500"}]},
+ {name:"Testosterone Undecanoate", image:"", certificate:"", description:"Оральный стероид. 40 мг.", volumes:[{volume:"10 таблеток", price:"500"}]},
+ {name:"Anadrol (Oxymetholone)", image:"", certificate:"", description:"Оральный стероид. 50 мг.", volumes:[{volume:"10 таблеток", price:"890"}]},
+ {name:"Oxymetholone (50mg)", image:"", certificate:"", description:"Оральный стероид. 50мг.", volumes:[{volume:"100 таблеток", price:"5790"}]},
+ {name:"Oxandrolone (10mg)", image:"", certificate:"", description:"Оральный стероид. 10мг.", volumes:[{volume:"10 таблеток", price:"1000"}]},
+ {name:"Stanozolol (10mg)", image:"", certificate:"", description:"Оральный стероид. 10мг.", volumes:[{volume:"10 таблеток", price:"500"}]}
+]},
+{name:"WEIGHT LOSS", products:[
+ {name:"Tirzepatide", image:"", certificate:"", description:"Инъекции для снижения веса. 5мг.", volumes:[{volume:"1 флакон", price:"2790"}]},
+ {name:"Semaglutide", image:"", certificate:"", description:"Инъекции для снижения веса. 3мг.", volumes:[{volume:"10 флаконов", price:"2790"}]},
+ {name:"Semaglutide Oral 7mg", image:"", certificate:"", description:"Для похудения. 7мг.", volumes:[{volume:"10 таблеток", price:"6000"}]},
+ {name:"Semaglutide Oral 14mg", image:"", certificate:"", description:"Для похудения. 14мг.", volumes:[{volume:"10 таблеток", price:"7000"}]},
+ {name:"Orlistat 120mg (Slimtop)", image:"", certificate:"", description:"Блокатор липазы. 120мг.", volumes:[{volume:"10 таблеток", price:"700"}]},
+ {name:"Orlistat 60mg (Slimtop)", image:"", certificate:"", description:"Блокатор липазы. 60мг.", volumes:[{volume:"10 таблеток", price:"500"}]}
+]},
+{name:"BONES", products:[
+ {name:"Romosozumab-aqqg", image:"", certificate:"", description:"Моноклональное антитело для костей. 105 мг.", volumes:[{volume:"2 шприца", price:"40000"}]},
+ {name:"Teriparatide", image:"", certificate:"", description:"Аналог PTH для костей. 600 мкг.", volumes:[{volume:"1 шприц", price:"9000"}]},
+ {name:"Denosumab", image:"", certificate:"", description:"Ингибитор резорбции костей. 120 мг.", volumes:[{volume:"1 шприц", price:"40000"}]}
+]},
+{name:"OTHER", products:[
+ {name:"Tretinoin", image:"", certificate:"", description:"Ретиноид для кожи.", forms:[
+  {name:"Крем", volumes:[{volume:"0.025%", price:219},{volume:"0.05%", price:249},{volume:"0.1%", price:299}]},
+  {name:"Гель", volumes:[{volume:"0.025%", price:449},{volume:"0.05%", price:499},{volume:"0.1%", price:649}]}
+ ]},
+ {name:"Tazarotene", image:"", certificate:"", description:"Ретиноид для кожи.", forms:[
+  {name:"Крем", volumes:[{volume:"0.1%", price:1300}]},
+  {name:"Гель", volumes:[{volume:"0.05%", price:1000}]}
+ ]},
+ {name:"Azelaic Acid", image:"", certificate:"", description:"Гель для кожи. 20%.", volumes:[{volume:"1 тюбик", price:790}]},
+ {name:"Betaine Valerate & Betamethasone Cream", image:"", certificate:"", description:"Крем для кожи.", volumes:[{volume:"1 тюбик", price:500}]},
+ {name:"Hydrocortisone 4%", image:"", certificate:"", description:"Крем для кожи. 4%.", volumes:[{volume:"1 тюбик", price:490}]},
+ {name:"Kligman's Cream (Hydroquinone, Tretinoin, Fluocinolone)", image:"", certificate:"", description:"Крем для кожи. 20г.", volumes:[{volume:"1 тюбик", price:1590}]},
+ {name:"Minoxidil Solution 2%", image:"", certificate:"", description:"Раствор для волос. 2%.", volumes:[{volume:"60ml", price:1200}]},
+ {name:"Minoxidil Solution 5%", image:"", certificate:"", description:"Раствор для волос. 5%.", volumes:[{volume:"60ml", price:1770}]},
+ {name:"Minoxidil Solution 12.5%", image:"", certificate:"", description:"Раствор для волос. 12.5%.", volumes:[{volume:"60ml", price:2890}]},
+ {name:"Somatropin (HGH)", image:"", certificate:"", description:"Гормон роста.", volumes:[{volume:"4 МЕ", price:2000},{volume:"16 МЕ (ручка)", price:13000},{volume:"36 МЕ", price:25000}]},
+ {name:"Testosterone Gel 1%", image:"", certificate:"", description:"Гель тестостерона. 1%.", volumes:[{volume:"5g", price:300},{volume:"80g", price:4000}]},
+ {name:"Sevelamer Carbonate", image:"", certificate:"", description:"Фосфат-биндер. 800мг.", volumes:[{volume:"180 таблеток", price:8500}]},
+ {name:"Insulin Syringes", image:"", certificate:"", description:"Инсулиновые шприцы.", volumes:[{volume:"100шт", price:1000}]}
+]}
 ];
 
-/* ==================================================
-   ЛОГИКА САЙТА
-================================================== */
+let currentProduct=null, currentForm=0, currentVolume=0;
+let cart=[];
+let selectedPayment='transfer';
 
-function isPlaceholder(value){
- return !value || value.startsWith("ВПИШИ СЮДА");
+/* Отзывы — одни и те же на любом товаре.
+   Папка: reviews/ (рядом с html-файлом)
+   Файлы: reviews/img.0001.jpg ... reviews/img.0013.jpg
+   (размер исходника 1280×1000)
+*/
+const REVIEW_FILES = [
+  'reviews/img.0001.jpg','reviews/img.0002.jpg','reviews/img.0003.jpg',
+  'reviews/img.0004.jpg','reviews/img.0005.jpg','reviews/img.0006.jpg',
+  'reviews/img.0007.jpg','reviews/img.0008.jpg','reviews/img.0009.jpg',
+  'reviews/img.0010.jpg','reviews/img.0011.jpg','reviews/img.0012.jpg',
+  'reviews/img.0013.jpg'
+];
+
+function renderReviews(){
+  const grid = document.getElementById('reviewsGrid');
+  if(!grid) return;
+  grid.innerHTML = '';
+  REVIEW_FILES.forEach((src, i) => {
+    const slot = document.createElement('div');
+    slot.className = 'review-slot';
+    const img = document.createElement('img');
+    img.src = src;
+    img.alt = 'Отзыв ' + (i+1);
+    img.loading = 'lazy';
+    img.onerror = function(){
+      this.remove();
+      slot.classList.add('empty');
+      slot.textContent = (i+1).toString().padStart(2,'0');
+    };
+    img.onclick = function(){ zoomImage(this.src); };
+    slot.appendChild(img);
+    grid.appendChild(slot);
+  });
 }
-function safeText(value,fallback){
- return isPlaceholder(value)?fallback:value;
+
+function initSnow(){
+  const layer = document.getElementById('snowLayer');
+  if(!layer || layer.dataset.ready) return;
+  layer.dataset.ready = '1';
+  const count = 28;
+  for(let i=0;i<count;i++){
+    const f = document.createElement('span');
+    f.className = 'snowflake';
+    const size = 10 + Math.random()*14;
+    f.style.width = size + 'px';
+    f.style.height = size + 'px';
+    f.style.left = Math.random()*100 + '%';
+    f.style.animationDuration = (9 + Math.random()*12) + 's';
+    f.style.animationDelay = (Math.random()*8) + 's';
+    f.style.opacity = (0.85 + Math.random()*0.15).toFixed(2);
+    layer.appendChild(f);
+  }
+}
+initSnow();
+
+
+
+function parsePrice(v){
+ if(typeof v==='number') return v;
+ return parseInt(String(v).replace(/[^\d]/g,''),10)||0;
+}
+function formatRub(n){ return n.toLocaleString('ru-RU')+'₽'; }
+function plural(n, one, few, many){
+  const abs = Math.abs(n) % 100;
+  const n1 = abs % 10;
+  if(abs > 10 && abs < 20) return many;
+  if(n1 > 1 && n1 < 5) return few;
+  if(n1 === 1) return one;
+  return many;
 }
 
 function enterShop(){
- document.getElementById("intro").classList.add("hidden");
- document.getElementById("store").classList.remove("hidden");
+ document.getElementById('intro').classList.add('hidden');
+ document.getElementById('store').classList.remove('hidden');
  renderCategories();
 }
 
 function renderCategories(){
- const grid=document.getElementById("categoryGrid");
- grid.innerHTML="";
-
- productsData.forEach((category,index)=>{
-  const button=document.createElement("button");
-  button.className="category-card";
-  button.innerHTML=`
-   <span class="category-number">0${index+1} / CATEGORY</span>
-   <span class="category-name"></span>
-   <span class="category-count">${category.products.length} товаров</span>
+ const grid=document.getElementById('categoryGrid');
+ grid.innerHTML='';
+ productsData.forEach((cat,i)=>{
+  const btn=document.createElement('button');
+  btn.className='category-card';
+  btn.innerHTML=`<span class="category-number">0${i+1} / CATEGORY</span>
+   <span class="category-name">${cat.name}</span>
+   <span class="category-count">${cat.products.length} товаров</span>
    <span class="category-arrow">↗</span>`;
-  button.querySelector(".category-name").textContent=
-   safeText(category.name,"КАТЕГОРИЯ "+(index+1));
-  button.onclick=()=>openCategory(index);
-  grid.appendChild(button);
+  btn.onclick=()=>openCategory(i);
+  grid.appendChild(btn);
  });
 }
 
 function openCategory(index){
- document.getElementById("categoriesSection").classList.add("hidden");
- document.getElementById("productsSection").classList.remove("hidden");
+ document.getElementById('categoriesSection').classList.add('hidden');
+ document.getElementById('productsSection').classList.remove('hidden');
+ document.getElementById('cartSection').classList.add('hidden');
+ document.getElementById('heroSection').classList.add('hidden');
+ document.getElementById('cubeSection').classList.add('hidden');
+ document.getElementById('aboutSection').classList.add('hidden');
 
- const category=productsData[index];
- document.getElementById("productsHeading").textContent=
-  safeText(category.name,"КАТЕГОРИЯ "+(index+1));
+ const cat=productsData[index];
+ document.getElementById('productsHeading').textContent=cat.name;
+ const grid=document.getElementById('productsGrid');
+ grid.innerHTML='';
 
- const grid=document.getElementById("productsGrid");
- grid.innerHTML="";
-
- category.products.forEach((product,productIndex)=>{
-  const card=document.createElement("div");
-  card.className="product-card";
-
-  const button=document.createElement("button");
-  button.className="product-open";
-
-  const img=document.createElement("img");
-  img.className="product-image";
-  img.alt="Фото товара";
-  if(!isPlaceholder(product.image))img.src=product.image;
-
-  const name=document.createElement("span");
-  name.className="product-name";
-  name.textContent=safeText(product.name,"ТОВАР "+(productIndex+1));
-
-  button.appendChild(img);
-  button.appendChild(name);
-  button.onclick=()=>openProduct(product,productIndex);
-
-  const contact=document.createElement("a");
-  contact.className="product-contact";
-  contact.href="https://t.me/erda10";
-  contact.target="_blank";
-  contact.textContent="CONTACT THE MANAGER";
-
-  card.appendChild(button);
-  card.appendChild(contact);
+ cat.products.forEach((p,pi)=>{
+  const card=document.createElement('div');
+  card.className='product-card';
+  card.onclick=()=>openProduct(p,pi);
+  let price=0;
+  if(p.volumes) price=parsePrice(p.volumes[0].price);
+  else if(p.forms) price=parsePrice(p.forms[0].volumes[0].price);
+  let volumeLabels = [];
+  if(p.volumes) volumeLabels = p.volumes.map(v=>v.volume);
+  else if(p.forms) volumeLabels = p.forms.map(f=>f.name);
+  const volText = volumeLabels.slice(0,4).join(' · ') + (volumeLabels.length>4?' …':'');
+  const formCount = p.forms ? p.forms.length : 0;
+  const volCount = p.volumes ? p.volumes.length : (p.forms ? p.forms.reduce((s,f)=>s+f.volumes.length,0) : 0);
+  const formLabel = formCount ? formCount + ' ' + plural(formCount, 'форма', 'формы', 'форм') : '';
+  const volLabel = volCount + ' ' + plural(volCount, 'фасовка', 'фасовки', 'фасовок');
+  card.innerHTML=`
+   <span class="product-name">${p.name}</span>
+   <span class="product-desc-short">${p.description||''}</span>
+   <div class="product-meta">
+     ${formCount?`<span class="product-tag">${formLabel}</span>`:''}
+     <span class="product-tag">${volLabel}</span>
+   </div>
+   <div class="product-footer">
+     <span class="product-price">от ${formatRub(price)}</span>
+     <span class="product-volumes">${volText}</span>
+   </div>
+   <div class="product-open-hint">Открыть →</div>`;
   grid.appendChild(card);
  });
-
- window.scrollTo({top:0,behavior:"smooth"});
+ window.scrollTo({top:0,behavior:'smooth'});
 }
 
 function backToCategories(){
- document.getElementById("productsSection").classList.add("hidden");
- document.getElementById("categoriesSection").classList.remove("hidden");
- window.scrollTo({top:0,behavior:"smooth"});
+ document.getElementById('productsSection').classList.add('hidden');
+ document.getElementById('categoriesSection').classList.remove('hidden');
+ document.getElementById('heroSection').classList.remove('hidden');
+ document.getElementById('cubeSection').classList.remove('hidden');
+ document.getElementById('aboutSection').classList.remove('hidden');
+ window.scrollTo({top:0,behavior:'smooth'});
 }
 
-let currentProduct=null;
-let currentForm=0;
-let currentVolume=0;
-
 function openProduct(product,index){
- currentProduct=product;
- currentForm=0;
- currentVolume=0;
+ currentProduct=product; currentForm=0; currentVolume=0;
+ document.getElementById('modalTitle').textContent=product.name;
+ document.getElementById('modalDescription').textContent=product.description||'';
 
- document.getElementById("modalTitle").textContent=
-  safeText(product.name,"ТОВАР "+(index+1));
-
- document.getElementById("modalDescription").textContent=
-  safeText(product.description,"Описание пока не заполнено.");
-
- const productImage=document.getElementById("modalProductImage");
- const certificateImage=document.getElementById("modalCertificateImage");
-
- productImage.src=isPlaceholder(product.image)?"":product.image;
- certificateImage.src=isPlaceholder(product.certificate)?"":product.certificate;
-
- const formArea=document.getElementById("formArea");
- const formButtons=document.getElementById("formButtons");
- formButtons.innerHTML="";
-
+ const formArea=document.getElementById('formArea');
+ const formButtons=document.getElementById('formButtons');
+ formButtons.innerHTML='';
  if(product.forms){
-  formArea.classList.remove("hidden");
-
-  product.forms.forEach((form,index)=>{
-   const button=document.createElement("button");
-   button.className="choice-btn";
-   button.textContent=form.name;
-   button.onclick=()=>{
-    currentForm=index;
-    currentVolume=0;
-    renderFormButtons();
-    renderVolumes();
-   };
-   formButtons.appendChild(button);
+  formArea.classList.remove('hidden');
+  product.forms.forEach((f,i)=>{
+   const b=document.createElement('button');
+   b.className='choice-btn';
+   b.textContent=f.name;
+   b.onclick=()=>{ currentForm=i; currentVolume=0; renderFormButtons(); renderVolumes(); };
+   formButtons.appendChild(b);
   });
-
   renderFormButtons();
- }else{
-  formArea.classList.add("hidden");
- }
+ } else formArea.classList.add('hidden');
 
  renderVolumes();
- document.getElementById("productModal").classList.add("active");
- document.body.style.overflow="hidden";
+ renderReviews();
+ document.getElementById('productModal').classList.add('active');
+ document.body.style.overflow='hidden';
 }
 
 function getVolumes(){
- if(currentProduct.forms){
-  return currentProduct.forms[currentForm].volumes;
- }
- return currentProduct.volumes;
+ return currentProduct.forms ? currentProduct.forms[currentForm].volumes : currentProduct.volumes;
 }
-
 function renderFormButtons(){
- document.querySelectorAll("#formButtons button").forEach((button,index)=>{
-  button.classList.toggle("active",index===currentForm);
- });
+ document.querySelectorAll('#formButtons button').forEach((b,i)=>b.classList.toggle('active',i===currentForm));
 }
-
 function renderVolumes(){
- const area=document.getElementById("volumeButtons");
- area.innerHTML="";
-
- const volumes=getVolumes();
-
- volumes.forEach((item,index)=>{
-  const button=document.createElement("button");
-  button.className="choice-btn";
-  button.textContent=safeText(item.volume,"ВАРИАНТ "+(index+1));
-  button.classList.toggle("active",index===currentVolume);
-
-  button.onclick=()=>{
-   currentVolume=index;
-   renderVolumes();
-  };
-
-  area.appendChild(button);
+ const area=document.getElementById('volumeButtons');
+ area.innerHTML='';
+ getVolumes().forEach((item,i)=>{
+  const b=document.createElement('button');
+  b.className='choice-btn'+(i===currentVolume?' active':'');
+  b.textContent=item.volume;
+  b.onclick=()=>{ currentVolume=i; renderVolumes(); };
+  area.appendChild(b);
  });
-
  updatePrice();
 }
-
 function updatePrice(){
  const item=getVolumes()[currentVolume];
- const price=item?safeText(item.price,"Не указана"):"Не указана";
- document.getElementById("priceDisplay").textContent="Цена: "+price;
+ const price=item?parsePrice(item.price):0;
+ document.getElementById('priceDisplay').textContent='Цена: '+formatRub(price);
+}
+
+function addToCartFromModal(){
+ const vols=getVolumes();
+ const item=vols[currentVolume];
+ const price=parsePrice(item.price);
+ let formName='';
+ if(currentProduct.forms) formName=currentProduct.forms[currentForm].name+' / ';
+ const key=currentProduct.name+'|'+formName+item.volume+'|'+price;
+ const existing=cart.find(c=>c.key===key);
+ if(existing) existing.qty++;
+ else cart.push({key,name:currentProduct.name,volume:formName+item.volume,price,qty:1});
+ updateCartUI();
+ closeModal();
+ openCart();
 }
 
 function closeModal(){
- document.getElementById("productModal").classList.remove("active");
- document.body.style.overflow="";
+ document.getElementById('productModal').classList.remove('active');
+ document.body.style.overflow='';
+}
+document.getElementById('productModal').addEventListener('click',e=>{ if(e.target===e.currentTarget) closeModal(); });
+
+function zoomImage(src){ if(!src) return; document.getElementById('zoomedImage').src=src; document.getElementById('imageView').classList.add('active'); }
+function closeZoom(){ document.getElementById('imageView').classList.remove('active'); }
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ closeZoom(); closeModal(); }});
+
+function updateCartUI(){
+ const totalItems=cart.reduce((s,i)=>s+i.qty,0);
+ document.getElementById('cartCountHeader').textContent=totalItems;
+ const list=document.getElementById('cartList');
+ const empty=document.getElementById('cartEmpty');
+ const content=document.getElementById('cartContent');
+ if(cart.length===0){ empty.classList.remove('hidden'); content.classList.add('hidden'); return; }
+ empty.classList.add('hidden'); content.classList.remove('hidden');
+ list.innerHTML='';
+ let total=0;
+ cart.forEach((item,idx)=>{
+  total+=item.price*item.qty;
+  const div=document.createElement('div');
+  div.className='cart-item';
+  div.innerHTML=`
+   <div class="cart-item-info">
+    <div class="cart-item-name">${item.name}</div>
+    <div class="cart-item-meta">${item.volume}</div>
+   </div>
+   <div class="cart-qty">
+    <button type="button" onclick="changeQty(${idx},-1)">−</button>
+    <span>${item.qty}</span>
+    <button type="button" onclick="changeQty(${idx},1)">+</button>
+   </div>
+   <div class="cart-item-price">${formatRub(item.price*item.qty)}</div>
+   <button type="button" class="cart-remove" onclick="removeFromCart(${idx})">×</button>`;
+  list.appendChild(div);
+ });
+ document.getElementById('cartTotalValue').textContent=formatRub(total);
+ const err=document.getElementById('minOrderError');
+ err.style.display=total<2000?'block':'none';
 }
 
-document.getElementById("productModal").addEventListener("click",function(event){
- if(event.target===this)closeModal();
-});
-
-function zoomImage(src){
- if(!src)return;
- document.getElementById("zoomedImage").src=src;
- document.getElementById("imageView").classList.add("active");
+function changeQty(idx,d){
+ cart[idx].qty+=d;
+ if(cart[idx].qty<=0) cart.splice(idx,1);
+ updateCartUI();
 }
-function closeZoom(){
- document.getElementById("imageView").classList.remove("active");
+function removeFromCart(idx){ cart.splice(idx,1); updateCartUI(); }
+
+function openCart(){
+ ['categoriesSection','productsSection','heroSection','cubeSection','aboutSection'].forEach(id=>document.getElementById(id).classList.add('hidden'));
+ document.getElementById('cartSection').classList.remove('hidden');
+ updateCartUI();
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function backFromCart(){
+ document.getElementById('cartSection').classList.add('hidden');
+ document.getElementById('categoriesSection').classList.remove('hidden');
+ document.getElementById('heroSection').classList.remove('hidden');
+ document.getElementById('cubeSection').classList.remove('hidden');
+ document.getElementById('aboutSection').classList.remove('hidden');
+ window.scrollTo({top:0,behavior:'smooth'});
 }
 
-document.addEventListener("keydown",function(event){
- if(event.key==="Escape"){
-  closeZoom();
-  closeModal();
+function setPayment(type){
+ selectedPayment=type;
+ document.getElementById('payTransfer').classList.toggle('active',type==='transfer');
+ document.getElementById('payCrypto').classList.toggle('active',type==='crypto');
+}
+
+function submitOrder(){
+ const name=document.getElementById('inputName').value.trim();
+ const city=document.getElementById('inputCity').value.trim();
+ const country=document.getElementById('inputCountry').value.trim();
+ const index=document.getElementById('inputIndex').value.trim();
+ const addr=document.getElementById('inputAddress').value.trim();
+ const phone=document.getElementById('inputPhone').value.trim();
+ const total=cart.reduce((s,i)=>s+i.price*i.qty,0);
+
+ if(cart.length===0) return;
+ if(total<2000){ document.getElementById('minOrderError').style.display='block'; return; }
+ if(!name||!city||!country||!index||!addr||!phone){
+  alert('Пожалуйста, заполните все поля.'); return;
  }
-});
 
+ const payText=selectedPayment==='transfer'?'Банковский перевод':'Crypto';
+ let lines=[];
+ lines.push('НОВЫЙ ЗАКАЗ');
+ lines.push('');
+ lines.push('ФИО: '+name);
+ lines.push('Город: '+city);
+ lines.push('Страна: '+country);
+ lines.push('Индекс: '+index);
+ lines.push('Адрес: '+addr);
+ lines.push('Телефон: '+phone);
+ lines.push('Оплата: '+payText);
+ lines.push('');
+ lines.push('ТОВАРЫ:');
+ cart.forEach(i=>{ lines.push('- '+i.name+' ('+i.volume+') — '+i.qty+' шт. = '+formatRub(i.price*i.qty)); });
+ lines.push('');
+ lines.push('ИТОГО: '+formatRub(total));
+ window.open('https://t.me/RO1Dcell?text='+encodeURIComponent(lines.join('\n')),'_blank');
+}
 </script>
 </body>
 </html>
